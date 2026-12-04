@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3e5d1">
+<meta name="description" content="A little corner of the internet — meja pribadi interaktif yang hangat dan penuh kenangan.">
+<title>My Little Desk — a little corner of the internet</title>
+<style>
+:root{--ink:#493b34;--muted:#8d7768;--paper:#fffaf2;--wood:#b8794e;--wood2:#d59a68;--rose:#d99a9d;--sage:#899b7a;--gold:#d8b46d;--shadow:0 24px 65px #563c2930}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:#f5eadb;overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.page{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 12% 12%,#fff9e8 0,transparent 32%),radial-gradient(ellipse at 90% 8%,#f7dfe0 0,transparent 27%),linear-gradient(135deg,#f6ecdf,#ead7c1)}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}.brand-mark{width:34px;height:34px;border-radius:12px;background:#e4b8a9;display:grid;place-items:center;box-shadow:inset 0 2px #fff8}
+.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.nav{display:flex;gap:8px}.pill{border:1px solid #b99d8466;background:#fff9f0b8;color:var(--ink);border-radius:999px;padding:9px 15px;font-size:12px;transition:.2s}.pill:hover{transform:translateY(-2px);background:white}
+.hero{max-width:1200px;margin:0 auto;padding:25px 26px 75px;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:24px;min-height:calc(100svh - 72px)}
+.intro{padding:20px 0 30px;position:relative;z-index:2}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9b7865;font-weight:800}.intro h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:18px 0 18px}.intro h1 em{color:#b67d70;font-weight:400}.intro p{max-width:360px;color:#806d60;line-height:1.8;font-size:14px}.intro-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.primary{background:#715b4c;color:#fff9f1;border:0;border-radius:999px;padding:13px 20px;box-shadow:0 8px 20px #715b4c30}.secondary{border:1px solid #b99d84;background:#fff8eea8;border-radius:999px;padding:12px 18px;color:#715b4c}.hint{font-size:11px;color:#a38a78;margin-top:20px}
+.stage-wrap{position:relative;min-width:0;perspective:1100px}.scene{height:min(650px,68vw);min-height:440px;position:relative;transform-style:preserve-3d;transition:filter .5s}
+.wall{position:absolute;inset:0 0 27% 0;border-radius:20px 20px 5px 5px;background:linear-gradient(115deg,#f7e8d6,#f0d9c4 60%,#e8d0ba);box-shadow:inset 0 -12px 24px #a77a5520;overflow:hidden}
+.wall:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 50%,#fff7dc99,transparent 36%),repeating-linear-gradient(0deg,#fff0 0 38px,#a8795310 39px 40px);opacity:.6}
+.sun-glow{position:absolute;left:4%;top:15%;width:200px;height:180px;background:#fff5c6;filter:blur(55px);opacity:.8}
+.cork{position:absolute;top:8%;left:29%;width:43%;height:34%;background:#bd8854;border:7px solid #a56f45;border-radius:4px;box-shadow:0 8px 18px #77503730;transform:rotate(-1deg);padding:9px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note-card{background:#fff5e5;padding:7px 8px;font-family:Georgia,serif;font-size:clamp(8px,.8vw,12px);color:#786253;box-shadow:0 2px 5px #60432a30;transform:rotate(2deg);display:flex;align-items:center;justify-content:center;text-align:center}
+.note-card:nth-child(2){background:#dce4d3;transform:rotate(-3deg)}.note-card:nth-child(3){background:#f1d5d0;transform:rotate(1deg)}.note-card.photo{padding:0;overflow:hidden}.note-card.photo img{width:100%;height:100%;object-fit:cover}
+.shelf{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,#d6a273,#b8794e 14%,#9e633f);border-top:10px solid #e2b58a;box-shadow:0 18px 28px #76503735}
+.back-edge{position:absolute;left:4%;right:4%;bottom:25%;height:12px;background:#a66c43;box-shadow:0 5px 8px #68452c35}
+.desk{position:absolute;left:-3%;right:-3%;bottom:0;height:38%;background:linear-gradient(170deg,#e6bd91 0%,#c58d5e 55%,#a96f49 100%);border-radius:7px 7px 18px 18px;box-shadow:0 30px 40px #6c432b30;transform:rotateX(5deg);transform-origin:bottom}
+.desk:before{content:"";position:absolute;inset:10px;background:repeating-linear-gradient(3deg,#fff0 0 24px,#8c593315 25px 26px);border-radius:5px}
+.desk-edge{position:absolute;left:-3%;right:-3%;bottom:0;height:17px;background:#99613f;border-radius:0 0 16px 16px}
+.object{position:absolute;z-index:3;filter:drop-shadow(0 9px 6px #593b292b);transition:transform .25s,filter .25s;cursor:pointer;user-select:none}
+.object:hover{filter:drop-shadow(0 13px 8px #593b2940);transform:translateY(-7px) scale(1.04)}
+.object:focus-visible{outline:3px solid #b67d70;outline-offset:5px;border-radius:12px}
+.lamp{left:4%;bottom:31%;width:17%;height:44%;display:flex;align-items:center;flex-direction:column;justify-content:flex-end}
+.lamp-shade{width:100%;height:43%;background:linear-gradient(90deg,#d88e98,#f5c6c5 48%,#d88e98);border-radius:18px 18px 9px 9px;box-shadow:inset 0 5px 9px #fff9,0 5px 15px #a45d6840}
+.lamp-stem{height:25%;width:13%;background:linear-gradient(90deg,#c88b91,#f3c6c1,#c88b91)}
+.lamp-base{width:68%;height:22%;border-radius:50% 50% 38% 38%;background:linear-gradient(90deg,#c77f8c,#f3c3c2 55%,#c77f8c)}
+.light-beam{position:absolute;left:-12%;top:-4%;width:125%;height:120%;background:radial-gradient(ellipse,#fff4be70,transparent 66%);pointer-events:none;opacity:1;transition:.3s}
+.scene.off .light-beam{opacity:0}.scene.off .lamp-shade{background:linear-gradient(90deg,#b77c85,#d4a2a3 48%,#b77c85)}
+.pencil-cup{left:23%;bottom:34%;width:9%;height:22%;background:repeating-linear-gradient(90deg,#a66f45 0 7px,#c18a5c 8px 12px);border:4px solid #9d653f;border-radius:4px 4px 10px 10px;display:flex;justify-content:center;gap:5px;padding-top:0}
+.pencil-cup:before,.pencil-cup:after{content:"";position:absolute;top:-42%;width:5px;height:52%;background:#51463d;border-radius:5px;transform:rotate(-13deg)}.pencil-cup:after{background:#d3c3a4;transform:rotate(12deg);left:60%}
+.mug{left:25%;bottom:7%;width:17%;height:24%;border-radius:12px 12px 22px 22px;background:linear-gradient(90deg,#f6eee1,#fffaf0 55%,#d9c6ad);border:3px solid #b99e81;display:grid;place-items:center;font-size:clamp(23px,3vw,40px);transform:rotate(-5deg)}
+.mug:after{content:"";position:absolute;right:-24%;top:23%;width:28%;height:48%;border:7px solid #e6d9c6;border-left:0;border-radius:0 20px 20px 0}
+.mug:before{content:"";position:absolute;top:7%;left:8%;right:8%;height:12%;border-radius:50%;background:#6c4937}
+.notebook{left:45%;bottom:9%;width:35%;height:27%;background:#f5e9d6;border:8px solid #537365;border-radius:3px;transform:rotate(-2deg);box-shadow:0 8px 13px #49372935;padding:13px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Georgia,serif;font-size:clamp(12px,1.4vw,19px);color:#88715c}
+.notebook:before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:2px dashed #b4a28c}
+.flower{right:3%;bottom:28%;width:14%;height:44%;display:flex;justify-content:center;align-items:flex-end}
+.flower-stem{position:absolute;bottom:0;width:4px;height:75%;background:#526b50;transform:rotate(8deg)}
+.flower-head{position:absolute;top:0;right:12%;font-size:clamp(30px,4vw,55px);filter:drop-shadow(0 4px 3px #80504025)}
+.flower-head:after{content:"";position:absolute;top:28px;left:-24px;font-size:.65em}
+.vase{position:absolute;bottom:0;width:55%;height:36%;background:linear-gradient(90deg,#57736b,#a8b7a0,#4f6d63);border-radius:20% 20% 45% 45%;opacity:.85}
+.mushroom{right:26%;bottom:30%;font-size:clamp(38px,5vw,65px);line-height:1}
+.toy{right:16%;bottom:10%;font-size:clamp(26px,3vw,42px)}
+.polaroid{left:4%;bottom:4%;width:15%;height:22%;background:#fffaf0;padding:7px 7px 22px;transform:rotate(-8deg);box-shadow:0 6px 12px #553d2a30;z-index:4}
+.polaroid img{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;right:39%;bottom:34%;font-size:28px;transform:rotate(12deg)}
+.tooltip{position:absolute;z-index:8;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#59483d;color:#fff8ee;padding:6px 9px;border-radius:8px;font-size:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.object:hover .tooltip{opacity:1}
+.scene-caption{position:absolute;right:0;bottom:-32px;font-size:11px;color:#9b806b}
+.controls{position:absolute;top:12px;right:12px;z-index:6;display:flex;gap:7px}
+.icon-btn{width:38px;height:38px;border:1px solid #b99d8466;border-radius:50%;background:#fff9f0dc;color:#6b5748;display:grid;place-items:center;box-shadow:0 3px 10px #563c2912}
+.icon-btn:hover{background:white;transform:translateY(-2px)}
+.footer{max-width:1100px;margin:-22px auto 0;padding:0 25px 26px;display:flex;justify-content:space-between;color:#a18875;font-size:11px}
+.modal-backdrop{position:fixed;inset:0;background:#34271f77;backdrop-filter:blur(7px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90svh;overflow:auto;background:#fff9f0;border:1px solid #fff;border-radius:22px;padding:24px;box-shadow:0 24px 90px #2e211c55;position:relative;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal h2{font:500 30px Georgia,serif;margin:4px 0 8px}.modal p{color:#897363;font-size:13px;line-height:1.7}.close{position:absolute;right:16px;top:16px;border:0;background:#f1e4d5;width:32px;height:32px;border-radius:50%;color:#715b4c}
+textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #dfcdb9;background:#fffdf8;border-radius:12px;padding:13px;color:#59483d;outline:none;line-height:1.6}textarea:focus{border-color:#b67d70}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.small{font-size:12px;padding:9px 14px}
+.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.memory-grid img{width:100%;height:125px;object-fit:cover;border-radius:12px}.memory-tile{border:1px dashed #c7ad94;border-radius:12px;display:grid;place-items:center;min-height:125px;color:#9a806b;font-size:12px}
+video{width:100%;border-radius:14px;background:#e9d9c8;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:30;background:#59483d;color:#fff8ee;border-radius:999px;padding:10px 16px;font-size:12px;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:0;padding-top:8px;min-height:auto}.intro{padding:22px 4px 4px}.intro h1{font-size:clamp(43px,10vw,66px);max-width:540px}.intro p{max-width:520px}.stage-wrap{margin-top:15px}.scene{height:66vw;min-height:360px;max-height:540px}.footer{margin-top:35px}.nav .pill:nth-child(2){display:none}}
+@media(max-width:520px){.topbar{height:60px;padding:0 16px}.brand{font-size:13px}.nav .pill{padding:8px 11px;font-size:11px}.hero{padding:8px 14px 55px}.intro{padding-top:17px}.intro h1{margin:12px 0;font-size:48px}.intro p{font-size:13px;line-height:1.65}.intro-actions{margin-top:17px}.scene{height:88vw;min-height:335px;max-height:430px}.wall{bottom:29%}.cork{left:26%;width:48%;height:33%;border-width:5px}.lamp{left:3%;width:18%;bottom:33%}.pencil-cup{left:22%;width:10%;bottom:35%}.mug{left:22%;width:19%;bottom:7%}.notebook{left:42%;width:39%;height:25%;font-size:11px;padding:7px}.flower{right:0;width:14%;bottom:29%}.polaroid{left:3%;width:16%;height:19%;bottom:5%}.mushroom{right:23%;bottom:30%}.toy{right:13%;bottom:8%}.scene-caption{font-size:9px}.footer{padding:0 18px 20px;gap:10px;flex-wrap:wrap}.modal{padding:21px 18px}.memory-grid img,.memory-tile{height:100px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✿</span><span>my little desk<small>a tiny personal corner</small></span></div>
+    <nav class="nav"><button class="pill" id="tourBtn">▶ desk tour</button><button class="pill" id="aboutBtn">about this space</button></nav>
+  </header>
+  <main class="hero">
+    <section class="intro">
+      <div class="eyebrow">✦ welcome to my little world</div>
+      <h1>A little corner<br>of <em>my universe.</em></h1>
+      <p>Tempat kecil untuk menyimpan cerita, hal-hal yang kusukai, dan potongan hari yang ingin kuingat. Silakan lihat-lihat — setiap benda punya ceritanya sendiri.</p>
+      <div class="intro-actions"><button class="primary" id="openJournal">Open my journal&nbsp; ↗</button><button class="secondary" id="openMemories">Little memories</button></div>
+      <div class="hint">Psst… coba klik benda-benda di atas meja.</div>
+    </section>
+    <section class="stage-wrap" aria-label="Meja pribadi interaktif">
+      <div class="scene" id="scene">
+        <div class="wall"><div class="sun-glow"></div>
+          <div class="cork">
+            <div class="note-card">little things<br>make life lovely ♡</div>
+            <div class="note-card">take it slow<br>one day at a time</div>
+            <div class="note-card photo"><img src="desk-memory.jpg" alt="Foto referensi meja yang diunggah"></div>
+            <div class="note-card">♡ memories<br>collected here</div>
+          </div>
+        </div>
+        <div class="shelf"></div><div class="back-edge"></div><div class="desk"></div><div class="desk-edge"></div>
+        <div class="light-beam"></div>
+        <button class="object lamp" id="lamp" aria-label="Nyalakan atau matikan lampu"><span class="tooltip">Klik untuk lampu</span><span class="lamp-shade"></span><span class="lamp-stem"></span><span class="lamp-base"></span></button>
+        <button class="object pencil-cup" id="pencils" aria-label="Alat tulis"><span class="tooltip">Tempat alat tulis</span></button>
+        <button class="object mug" id="mug" aria-label="Buka pesan di cangkir"><span class="tooltip">A little reminder</span>☕</button>
+        <button class="object notebook" id="notebook" aria-label="Buka jurnal">dear diary,<br>today is a new page ♡<span class="tooltip">Klik untuk menulis</span></button>
+        <button class="object flower" id="flower" aria-label="Lihat bunga"><span class="tooltip">A little bloom</span><span class="flower-head">🌷</span><span class="flower-stem"></span><span class="vase"></span></button>
+        <button class="object mushroom" id="mushroom" aria-label="Buka catatan kecil"><span class="tooltip">Tiny happy things</span>🍄</button>
+        <button class="object toy" id="toy" aria-label="Buka pesan kecil"><span class="tooltip">For a little smile</span>🐻</button>
+        <button class="object polaroid" id="polaroid" aria-label="Buka kenangan"><img src="desk-memory.jpg" alt="Kenangan meja"><span class="tooltip">A memory</span></button>
+        <span class="sticker">✦</span>
+        <div class="controls"><button class="icon-btn" id="lightBtn" aria-label="Toggle lampu" title="Lampu">☼</button><button class="icon-btn" id="dayBtn" aria-label="Ubah suasana" title="Day / night">◐</button></div>
+      </div>
+      <div class="scene-caption">drag sedikit untuk melihat sudut meja · click objects to explore</div>
+    </section>
+  </main>
+  <footer class="footer"><span>made with a little bit of love & lots of daydreams</span><span>© <span id="year"></span> my little desk</span></footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><button class="close" id="closeModal" aria-label="Tutup">×</button><div id="modalContent"></div></div>
+</div>
+<div class="toast" id="toast">Saved ♡</div>
+<script>
+const $=id=>document.getElementById(id);
+const backdrop=$('modalBackdrop'), content=$('modalContent');
+function showModal(markup){content.innerHTML=markup;backdrop.classList.add('open');}
+function closeModal(){backdrop.classList.remove('open');}
+$('closeModal').onclick=closeModal;
+backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function toast(msg='Saved ♡'){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+$('year').textContent=new Date().getFullYear();
+
+const journalKey='littleDeskJournal';
+function openJournal(){
+ const saved=localStorage.getItem(journalKey)||'Dear diary,\\n\\nHari ini aku ingin mengingat...';
+ showModal(`<div class="eyebrow">✦ a page for your thoughts</div><h2 id="modalTitle">My little journal</h2><p>Tulis apa pun yang ingin kamu simpan. Catatan tersimpan di browser perangkat ini.</p><textarea id="journalText" placeholder="Dear diary..."></textarea><div class="modal-actions"><button class="secondary small" id="cancelJournal">Close</button><button class="primary small" id="saveJournal">Save this page ♡</button></div>`);
+ $('journalText').value=saved;
+ $('cancelJournal').onclick=closeModal;
+ $('saveJournal').onclick=()=>{localStorage.setItem(journalKey,$('journalText').value);closeModal();toast('Your page is saved ♡')};
+}
+$('openJournal').onclick=openJournal;$('notebook').onclick=openJournal;
+
+$('openMemories').onclick=()=>openMemories();$('polaroid').onclick=()=>openMemories();
+function openMemories(){
+ showModal(`<div class="eyebrow">✦ collected moments</div><h2 id="modalTitle">Little memories</h2><p>Foto referensi yang kamu unggah kusimpan sebagai salah satu kartu kenangan di meja ini.</p><div class="memory-grid"><img src="desk-memory.jpg" alt="Foto meja referensi"><div class="memory-tile">✿<br>more memories<br>to come</div></div><div class="modal-actions"><button class="primary small" id="memoryClose">Lovely ♡</button></div>`);
+ $('memoryClose').onclick=closeModal;
+}
+$('lamp').onclick=toggleLight;$('lightBtn').onclick=toggleLight;
+function toggleLight(){ $('scene').classList.toggle('off');toast($('scene').classList.contains('off')?'Lampu diredupkan':'Lampu dinyalakan ✦');}
+$('dayBtn').onclick=()=>{document.body.classList.toggle('night');const night=document.body.classList.contains('night');$('scene').style.filter=night?'brightness(.78) saturate(.9)':'none';$('dayBtn').textContent=night?'☀':'◐';toast(night?'Evening mood':'Daylight mood')};
+$('mug').onclick=()=>{showModal(`<div class="eyebrow">✦ a little reminder</div><h2 id="modalTitle">You are doing fine.</h2><p>Pelan-pelan juga tetap bergerak maju. Jangan lupa minum air, istirahat sebentar, dan beri dirimu ruang untuk bertumbuh.</p><div class="modal-actions"><button class="primary small" id="okMug">I needed that ♡</button></div>`);$('okMug').onclick=closeModal};
+$('mushroom').onclick=()=>{showModal(`<div class="eyebrow">✦ tiny happy things</div><h2 id="modalTitle">Small joys count.</h2><p>☁ Langit sore yang cantik<br>☕ Minuman hangat<br>🎧 Lagu yang pas<br>🌱 Satu hal kecil yang berhasil diselesaikan</p><div class="modal-actions"><button class="primary small" id="okMush">Keep this in mind ♡</button></div>`);$('okMush').onclick=closeModal};
+$('flower').onclick=()=>{showModal(`<div class="eyebrow">✦ grow at your own pace</div><h2 id="modalTitle">A little bloom.</h2><p>Tidak semua hal harus mekar di waktu yang sama. Kamu boleh bertumbuh dengan ritmemu sendiri.</p><div class="modal-actions"><button class="primary small" id="okFlower">Thank you ♡</button></div>`);$('okFlower').onclick=closeModal};
+$('toy').onclick=()=>{showModal(`<div class="eyebrow">✦ tiny friend says</div><h2 id="modalTitle">Hello, you!</h2><p>Semoga hari ini ada satu hal sederhana yang membuatmu tersenyum.</p><div class="modal-actions"><button class="primary small" id="okToy">Hello, little friend</button></div>`);$('okToy').onclick=closeModal};
+$('pencils').onclick=()=>{showModal(`<div class="eyebrow">✦ tools for ideas</div><h2 id="modalTitle">Make something today.</h2><p>Ide kecil pun layak diberi tempat. Ambil pensil, mulai dari satu garis, satu kalimat, atau satu langkah.</p><div class="modal-actions"><button class="primary small" id="okPencils">Let's create ♡</button></div>`);$('okPencils').onclick=closeModal};
+$('aboutBtn').onclick=()=>{showModal(`<div class="eyebrow">✦ about this space</div><h2 id="modalTitle">A desk, a thousand stories.</h2><p>Ini adalah sudut personal di internet — ruang kecil untuk jurnal, kenangan, dan benda-benda yang punya arti. Klik objek di meja untuk menemukan pesan tersembunyi. Catatan jurnal disimpan secara lokal di browser, bukan dikirim ke server.</p><div class="modal-actions"><button class="primary small" id="aboutClose">Explore the desk ↗</button></div>`);$('aboutClose').onclick=closeModal};
+$('tourBtn').onclick=()=>{showModal(`<div class="eyebrow">✦ from your reference</div><h2 id="modalTitle">Desk inspiration tour</h2><p>Cuplikan video referensi yang kamu unggah.</p><video controls playsinline preload="metadata" poster="desk-memory.jpg"><source src="desk-tour.mp4" type="video/mp4">Browser kamu tidak mendukung video.</video><div class="modal-actions"><button class="primary small" id="tourClose">Back to my desk</button></div>`);$('tourClose').onclick=closeModal};
+
+// Gentle pointer parallax; disabled on touch to keep mobile interaction stable.
+const scene=$('scene');let dragging=false,startX=0,startY=0;
+scene.addEventListener('pointerdown',e=>{if(e.target.closest('.object,button'))return;dragging=true;startX=e.clientX;startY=e.clientY;scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointermove',e=>{if(!dragging||matchMedia('(max-width:820px)').matches)return;const dx=(e.clientX-startX)/35,dy=(e.clientY-startY)/35;scene.style.transform=`rotateY(${Math.max(-5,Math.min(5,dx))}deg) rotateX(${Math.max(-3,Math.min(3,-dy))}deg)`});
+scene.addEventListener('pointerup',()=>{dragging=false;scene.style.transform=''});
+scene.addEventListener('pointercancel',()=>{dragging=false;scene.style.transform=''});
+</script>
+</body>
+</html>
